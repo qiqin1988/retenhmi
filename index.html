@@ -2334,5 +2334,35 @@ nav .rounded-xl, nav .rounded-full {
         <input type="hidden" name="password" id="hmiAdminPostPassword">
     </form>
 
+
+<style id="wider-dashboard-content">
+/* Lebarkan ruang paparan utama — bukan menambah padding sisi */
+main {
+  width: 100% !important;
+  max-width: 1800px !important;
+}
+.dashboard-content {
+  width: 100%;
+  max-width: none;
+}
+.dashboard-content > section,
+.dashboard-content > footer {
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  main {
+    max-width: none !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .dashboard-layout,
+  .dashboard-content,
+  .dashboard-content > .glass-card {
+    width: 100%;
+    max-width: none;
+  }
+}
+</style>
+
 </body>
 </html>
