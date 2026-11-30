@@ -87,7 +87,7 @@
                 <div class="min-w-0">
                     <p class="text-[10px] sm:text-xs font-extrabold tracking-[.16em] text-teal-700 uppercase">Hospital Pulau Pinang</p>
                     <h1 class="brand-heading text-base sm:text-xl font-extrabold text-slate-900 leading-tight">Program Hospital Mesra Ibadah (HMI)</h1>
-                    <p id="navYearLabel" class="hidden sm:block text-xs text-slate-500 mt-0.5">Dashboard Pemantauan Reten • 2026</p>
+                    <p id="navYearLabel" class="hidden sm:block text-xs text-slate-500 mt-0.5">Dashboard Pemantauan Reten</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
@@ -1404,7 +1404,6 @@
                     const wardFilter = document.getElementById('wardFilter');
                     wardFilter.innerHTML = '<option value="">Pilih Wad (' + totalWards + ' tersedia)</option>' +
                         wards.map(w => '<option value="' + escapeHTML(w.id) + '">' + escapeHTML(w.name) + '</option>').join('');
-                    document.getElementById('navYearLabel').textContent = 'Dashboard Pemantauan Reten • ' + selectedYear;
                     document.getElementById('kpiTabs').textContent = allCategories.length;
                     document.getElementById('kpiRows').textContent = totalWards;
                     document.getElementById('dataSubtitle').textContent = totalWards + ' wad tersedia • Tahun ' + selectedYear;
