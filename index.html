@@ -644,7 +644,7 @@
                         if (selectedWardId) {
                             await loadSelectedData();
                         } else {
-                            view.innerHTML = '<div class="min-h-[300px] flex items-center justify-center text-center text-slate-400"><div><i class="ph ph-hand-point-up text-4xl"></i><p class="mt-2 font-semibold">Pilih wad untuk bermula</p><p class="text-xs mt-1">Senarai ' + escapeHTML(getMeta(name).label) + ' 2027 telah dimuatkan.</p></div></div>';
+                            view.innerHTML = '<div class="min-h-[300px] flex items-center justify-center text-center text-slate-400"><div><i class="ph ph-hand-point-up text-4xl"></i><p class="mt-2 font-semibold">Pilih wad untuk bermula</p><p class="text-xs mt-1">Senarai ' + escapeHTML(getMeta(name).label) + ' ' + escapeHTML(selectedYear) + ' telah dimuatkan.</p></div></div>';
                             window.currentModel = null;
                         }
                     } catch (error) {
