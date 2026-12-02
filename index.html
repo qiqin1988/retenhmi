@@ -165,7 +165,7 @@
                         </div>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-2 w-full xl:w-auto">
-                        <input id="yearFilter" type="number" min="2023" max="9999" step="1" value="2027" class="filter-control" onchange="changeYear(this.value)" aria-label="Masukkan tahun pemantauan" title="Tahun pemantauan">
+                        <input id="yearFilter" type="number" min="2023" step="1" value="2027" class="filter-control" onchange="changeYear(this.value)" aria-label="Masukkan tahun pemantauan" title="Tahun pemantauan">
                         <select id="wardFilter" class="filter-control" onchange="selectWard(this.value)" aria-label="Pilih wad">
                             <option value="">Pilih Wad</option>
                         </select>
@@ -261,7 +261,7 @@
     <div id="adverseEventEntryModal" class="modal-backdrop hidden" onclick="closeAdverseEventModal(event)">
       <div class="modal-card" style="max-height:92vh;overflow-y:auto" onclick="event.stopPropagation()">
         <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100"><div><p class="section-label">PENGURUSAN DATA HMI</p><h3 class="dashboard-heading text-xl font-bold text-slate-900 mt-1">Tambah Rekod Adverse Event</h3><p class="text-sm text-slate-500 mt-1">Kemasukan bilangan insiden mengikut bulan dan wad</p></div><button type="button" onclick="closeAdverseEventModal()" class="w-9 h-9 rounded-xl bg-slate-100"><i class="ph ph-x"></i></button></div>
-        <form id="adverseEventEntryForm" class="py-5 space-y-4" onsubmit="submitAdverseEventEntry(event)"><label class="block text-sm font-semibold text-slate-600">Tahun<input id="adverseEventYear" type="number" min="2027" max="9999" step="1" value="2027" class="filter-control w-full mt-1" required></label>
+        <form id="adverseEventEntryForm" class="py-5 space-y-4" onsubmit="submitAdverseEventEntry(event)"><label class="block text-sm font-semibold text-slate-600">Tahun<input id="adverseEventYear" type="number" min="2027" step="1" value="2027" class="filter-control w-full mt-1" required></label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="text-sm font-semibold text-slate-600">Bulan<select id="adverseEventMonth" class="filter-control w-full mt-1" required><option value="">Pilih bulan</option><option>Januari</option><option>Februari</option><option>Mac</option><option>April</option><option>Mei</option><option>Jun</option><option>Julai</option><option>Ogos</option><option>September</option><option>Oktober</option><option>November</option><option>Disember</option></select></label>
             <label class="text-sm font-semibold text-slate-600 sm:col-span-2">Wad<select id="adverseEventWard" class="filter-control w-full mt-1" required><option value="">Pilih wad</option></select></label>
@@ -282,7 +282,7 @@
                 <div><p class="section-label">DATA KEHADIRAN KURSUS 2027</p><h3 class="dashboard-heading text-xl font-bold text-slate-900 mt-1">Tambah Rekod Kehadiran Kursus</h3><p class="text-sm text-slate-500 mt-1">Rekod akan disimpan ke tab wad yang dipilih.</p></div>
                 <button type="button" onclick="closeKehadiran2027Modal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="ph ph-x"></i></button>
             </div>
-            <form id="kehadiran2027EntryForm" class="py-5 space-y-4" onsubmit="submitKehadiran2027Entry(event)"><label class="block text-sm font-semibold text-slate-600">Tahun<input id="kehadiran2027Year" type="number" min="2027" max="9999" step="1" value="2027" class="filter-control w-full mt-1" required></label>
+            <form id="kehadiran2027EntryForm" class="py-5 space-y-4" onsubmit="submitKehadiran2027Entry(event)"><label class="block text-sm font-semibold text-slate-600">Tahun<input id="kehadiran2027Year" type="number" min="2027" step="1" value="2027" class="filter-control w-full mt-1" required></label>
                 <label class="block text-sm font-semibold text-slate-600">Wad
                     <select id="kehadiran2027Ward" class="filter-control w-full mt-1" required><option value="">Pilih wad</option></select>
                 </label>
@@ -321,7 +321,7 @@
                     <p class="section-label mb-3">1. MAKLUMAT PELAPORAN</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="text-sm font-semibold text-slate-600">Tahun
-                            <input id="entryYear" type="number" min="2027" max="9999" step="1" value="2027" class="filter-control w-full mt-1" required>
+                            <input id="entryYear" type="number" min="2027" step="1" value="2027" class="filter-control w-full mt-1" required>
                         </label>
                         <label class="text-sm font-semibold text-slate-600">Bulan
                             <select id="entryMonth" class="filter-control w-full mt-1" required>
@@ -363,7 +363,7 @@
     <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100"><div><p class="section-label">PENGURUSAN DATA HMI</p><h3 class="dashboard-heading text-xl font-bold text-slate-900 mt-1">Tambah Rekod Latihan</h3><p class="text-sm text-slate-500 mt-1">Kemasukan data latihan HMI mengikut bulan dan wad</p></div><button type="button" onclick="closeLatihanModal()" class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center"><i class="ph ph-x"></i></button></div>
     <form id="latihanEntryForm" class="py-5 space-y-4" onsubmit="submitLatihanEntry(event)">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label class="text-sm font-semibold text-slate-600">Tahun<input id="latihanYear" type="number" min="2027" max="9999" step="1" class="filter-control w-full mt-1" value="2027" required></label>
+        <label class="text-sm font-semibold text-slate-600">Tahun<input id="latihanYear" type="number" min="2027" step="1" class="filter-control w-full mt-1" value="2027" required></label>
         <label class="text-sm font-semibold text-slate-600">Bulan<select id="latihanMonth" class="filter-control w-full mt-1" required><option value="">Pilih bulan</option><option>Januari</option><option>Februari</option><option>Mac</option><option>April</option><option>Mei</option><option>Jun</option><option>Julai</option><option>Ogos</option><option>September</option><option>Oktober</option><option>November</option><option>Disember</option></select></label>
         <label class="text-sm font-semibold text-slate-600 sm:col-span-2">Wad<select id="latihanWard" class="filter-control w-full mt-1" required><option value="">Pilih wad</option></select></label>
          <label class="text-sm font-semibold text-slate-600 sm:col-span-2">Pegawai Tanggungjawab<input id="latihanOfficer" type="text" maxlength="120" class="filter-control w-full mt-1" placeholder="Masukkan nama pegawai yang bertanggungjawab" required></label>
@@ -387,7 +387,7 @@
             <form id="orientasiEntryForm" class="py-5 space-y-4" onsubmit="submitOrientasiEntry(event)">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="text-sm font-semibold text-slate-600">Tahun
-                        <input id="orientasiYear" type="number" min="2027" max="9999" step="1" class="filter-control w-full mt-1" value="2027" required>
+                        <input id="orientasiYear" type="number" min="2027" step="1" class="filter-control w-full mt-1" value="2027" required>
                     </label>
                     <label class="text-sm font-semibold text-slate-600">Bulan
                         <select id="orientasiMonth" class="filter-control w-full mt-1" required>
@@ -422,7 +422,7 @@
             <form id="privilegingEntryForm" class="py-5 space-y-4" onsubmit="submitPrivilegingEntry(event)">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="text-sm font-semibold text-slate-600">Tahun
-                        <input id="privilegingYear" type="number" min="2027" max="9999" step="1" class="filter-control w-full mt-1" value="2027" required>
+                        <input id="privilegingYear" type="number" min="2027" step="1" class="filter-control w-full mt-1" value="2027" required>
                     </label>
                     <label class="text-sm font-semibold text-slate-600">Bulan
                         <select id="privilegingMonth" class="filter-control w-full mt-1" required>
@@ -1500,7 +1500,7 @@
                     return selected ? selected.value : '';
                 });
 
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027 || Number(year) > 9999) {
+                if (!/^\d{4}$/.test(year) || Number(year) < 2027) {
                     msg.textContent = 'Tahun Kemudahan mestilah 2027 atau tahun selepasnya.';
                     msg.classList.remove('hidden');
                     return;
@@ -1634,8 +1634,7 @@
                 const year = String(document.getElementById('kehadiran2027Year').value || '');
                 const fail = text => { msg.textContent = text; msg.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700'; };
                 if (!token) return fail('Sesi Admin tiada atau tamat. Sila log masuk semula.');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027 || Number(year) > 9999) return fail('Tahun mestilah 2027 atau tahun selepasnya.');
-                if (Number(year) > 2027) return fail('Simpanan tahun selepas 2027 akan diaktifkan selepas backend multi-tahun dikemas kini. Rekod belum dihantar.');
+                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return fail('Tahun mestilah 2027 atau tahun selepasnya.');
                 if (!ward) return fail('Sila pilih wad.');
                 if (!name) return fail('Nama staf wajib diisi.');
                 if (!position) return fail('Jawatan wajib diisi.');
@@ -1650,7 +1649,7 @@
                 document.getElementById('hmiKehadiran2027SpiritualPost').value = spiritual;
                 document.getElementById('hmiKehadiran2027YearPost').value = year;
                 btn.disabled = true; btn.textContent = 'Menyimpan...';
-                msg.textContent = 'Sedang menyimpan rekod ke spreadsheet 2027...';
+                msg.textContent = 'Sedang menyimpan rekod ke spreadsheet tahun dipilih...';
                 msg.className = 'rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm font-semibold text-blue-700';
                 form.submit();
                 if (kehadiran2027SaveResponseTimer) clearTimeout(kehadiran2027SaveResponseTimer);
@@ -1696,7 +1695,7 @@
               const form=document.getElementById('hmiAdverseEventPostForm'); form.action=window.HMI_API_URL;
               document.getElementById('hmiAdverseEventToken').value=token; document.getElementById('hmiAdverseEventWardPost').value=ward; document.getElementById('hmiAdverseEventMonthPost').value=String(month);
               document.getElementById('hmiAdverseEventSkinPost').value=String(skin); document.getElementById('hmiAdverseEventFallPost').value=String(fall); document.getElementById('hmiAdverseEventTotalPost').value=String(total);document.getElementById('hmiAdverseEventYearPost').value=year;
-              btn.disabled=true;btn.textContent='Menyimpan...';msg.textContent='Sedang menyimpan rekod ke Google Sheets ADVERSE EVENT 2027...';msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
+              btn.disabled=true;btn.textContent='Menyimpan...';msg.textContent='Sedang menyimpan rekod ke Google Sheets ADVERSE EVENT tahun dipilih...';msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
               if(adverseEventSaveResponseTimer)clearTimeout(adverseEventSaveResponseTimer);
               adverseEventSaveResponseTimer=setTimeout(()=>{btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';fail('Belum menerima pengesahan daripada Google Sheets. Semak tab wad sebelum cuba simpan semula.');},20000);
             }
@@ -1783,10 +1782,7 @@
                 const ppk = Number(document.getElementById('latihanPPK').value);
                 const officer = document.getElementById('latihanOfficer').value.trim();
                 const year = String(document.getElementById('latihanYear').value || '');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027 || Number(year) > 9999) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
-                if (Number(year) > 2027) return showError('Simpanan tahun selepas 2027 akan diaktifkan selepas backend multi-tahun dikemas kini. Rekod belum dihantar.');
-                if (Number(year) > 2027) return showError('Simpanan tahun selepas 2027 akan diaktifkan selepas backend multi-tahun dikemas kini. Rekod belum dihantar.');
-                if (Number(year) > 2027) return showError('Simpanan tahun selepas 2027 akan diaktifkan selepas backend multi-tahun dikemas kini. Rekod belum dihantar.');
+                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
                 const showError = t => { msg.textContent=t; msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700'; };
                 if (!token) return showError('Sesi Admin tiada atau tamat. Sila log masuk semula.');
                 if (!ward) return showError('Sila pilih wad.');
@@ -1857,7 +1853,7 @@
                 const orientasi = Number(document.getElementById('orientasiDiterima').value);
                 const showError = t => { msg.textContent=t; msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700'; };
                 if (!token) return showError('Sesi Admin tiada atau tamat. Sila log masuk semula.');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027 || Number(year) > 9999) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
+                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
                 if (!ward) return showError('Sila pilih wad.');
                 if (month < 0 || month > 11) return showError('Sila pilih bulan.');
                 if (!Number.isInteger(masuk) || masuk < 0 || !Number.isInteger(orientasi) || orientasi < 0) return showError('Masukkan jumlah pesakit dalam nombor bulat yang sah.');
@@ -1936,7 +1932,7 @@
                 };
 
                 if (!token) return showError('Sesi Admin tiada atau tamat. Sila log masuk semula.');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027 || Number(year) > 9999) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
+                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
                 if (!ward || !HMI_2027_WARDS.includes(ward)) return showError('Sila pilih wad yang sah.');
                 if (month < 0 || month > 11) return showError('Sila pilih bulan.');
                 if (!officer) return showError('Sila isi nama Pegawai Bertanggungjawab.');
@@ -1958,7 +1954,7 @@
 
                 button.disabled = true;
                 button.textContent = 'Menyimpan...';
-                message.textContent = 'Sedang menyimpan rekod ke Google Sheets PRIVILEGING 2027...';
+                message.textContent = 'Sedang menyimpan rekod ke Google Sheets PRIVILEGING tahun dipilih...';
                 message.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
 
@@ -2079,7 +2075,7 @@
                         const ward = document.getElementById('latihanWard').value;
                         delete wardCategoryCache[ward + '::LATIHAN'];
                         delete allWardChartCache['LATIHAN'];
-                        if (selectedYear === '2027' && selectedWardId === ward && selectedTab === 'LATIHAN') loadSelectedData();
+                        if (String(data.result.year) === selectedYear && selectedWardId === ward && selectedTab === 'LATIHAN') loadSelectedData();
                     }
                     return;
                 }
@@ -2094,7 +2090,7 @@
                         const ward = document.getElementById('orientasiWard').value;
                         delete wardCategoryCache[ward + '::ORIENTASI'];
                         delete allWardChartCache['ORIENTASI'];
-                        if (selectedYear === '2027' && selectedWardId === ward && selectedTab === 'ORIENTASI') loadSelectedData();
+                        if (String(data.result.year) === selectedYear && selectedWardId === ward && selectedTab === 'ORIENTASI') loadSelectedData();
                     }
                     return;
                 }
@@ -2114,7 +2110,7 @@
                         const ward = document.getElementById('privilegingWard').value;
                         delete wardCategoryCache[ward + '::PRIVILEGING'];
                         delete allWardChartCache['PRIVILEGING'];
-                        if (selectedYear === '2027' && selectedWardId === ward && selectedTab === 'PRIVILEGING') {
+                        if (String(data.result.year) === selectedYear && selectedWardId === ward && selectedTab === 'PRIVILEGING') {
                             loadSelectedData();
                         }
                     }
@@ -2131,7 +2127,7 @@
                     if (data.result.success) {
                         const ward = document.getElementById('kehadiran2027Ward').value;
                         delete wardCategoryCache[ward + '::DATA KEHADIRAN KURSUS'];
-                        if (selectedYear === '2027' && selectedTab === 'DATA KEHADIRAN KURSUS' && selectedWardId === ward) loadSelectedData();
+                        if (String(data.result.year) === selectedYear && selectedTab === 'DATA KEHADIRAN KURSUS' && selectedWardId === ward) loadSelectedData();
                     }
                     return;
                 }
@@ -2140,7 +2136,7 @@
                     const btn=document.getElementById('saveAdverseEventButton');btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';
                     const msg=document.getElementById('adverseEventEntryMessage');msg.textContent=data.result.message||(data.result.success?'Rekod Adverse Event berjaya disimpan.':'Rekod gagal disimpan.');
                     msg.className='rounded-xl border p-3 text-sm font-semibold '+(data.result.success?'border-emerald-200 bg-emerald-50 text-emerald-700':'border-rose-200 bg-rose-50 text-rose-700');
-                    if(data.result.success){const ward=document.getElementById('adverseEventWard').value;delete wardCategoryCache[ward+'::ADVERSE EVENT'];delete allWardChartCache['ADVERSE EVENT'];if(selectedYear==='2027'&&selectedWardId===ward&&selectedTab==='ADVERSE EVENT')loadSelectedData();}
+                    if(data.result.success){const ward=document.getElementById('adverseEventWard').value;delete wardCategoryCache[ward+'::ADVERSE EVENT'];delete allWardChartCache['ADVERSE EVENT'];if(String(data.result.year)===selectedYear&&selectedWardId===ward&&selectedTab==='ADVERSE EVENT')loadSelectedData();}
                     return;
                 }
                 if (data.type !== 'HMI_ADMIN_LOGIN') return;
