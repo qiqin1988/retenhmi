@@ -1476,6 +1476,37 @@
                 msg.classList.remove('hidden');
             }
 
+            const saveProgressTimers = new WeakMap();
+            const saveProgressMessages = [
+                'Sedang menyimpan rekod...',
+                'Sedang mengemas kini maklumat...',
+                'Data sedang diproses, mohon tunggu sebentar...',
+                'Sedang menyelaraskan rekod...',
+                'Hampir selesai, sedang mengemas kini paparan...'
+            ];
+            function startSaveProgress(element) {
+                if (!element) return;
+                stopSaveProgress(element);
+                let index = 0;
+                element.textContent = saveProgressMessages[index];
+                const timer = setInterval(() => {
+                    index = (index + 1) % saveProgressMessages.length;
+                    element.textContent = saveProgressMessages[index];
+                }, 2400);
+                saveProgressTimers.set(element, timer);
+            }
+            function stopSaveProgress(element) {
+                if (!element) return;
+                const timer = saveProgressTimers.get(element);
+                if (timer) clearInterval(timer);
+                saveProgressTimers.delete(element);
+            }
+            function getFriendlySaveMessage(result, successText) {
+                if (result && result.success) return successText;
+                console.warn('Butiran teknikal simpanan HMI:', result && result.message ? result.message : result);
+                return 'Maaf, rekod belum berjaya disimpan. Sila cuba sekali lagi atau hubungi pentadbir jika masalah berterusan.';
+            }
+
             let saveResponseTimer = null;
             let latihanSaveResponseTimer = null;
             function submitKemudahanEntry(event) {
@@ -1546,7 +1577,7 @@
 
                 button.disabled = true;
                 button.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan Data...';
-                msg.textContent = 'Sedang menyimpan rekod ke spreadsheet Kemudahan ' + year + '...';
+                startSaveProgress(msg);
                 msg.classList.remove('hidden');
                 document.getElementById('hmiSavePostForm').submit();
                 if (saveResponseTimer) clearTimeout(saveResponseTimer);
@@ -1698,7 +1729,7 @@
               const form=document.getElementById('hmiAdverseEventPostForm'); form.action=window.HMI_API_URL;
               document.getElementById('hmiAdverseEventToken').value=token; document.getElementById('hmiAdverseEventWardPost').value=ward; document.getElementById('hmiAdverseEventMonthPost').value=String(month);
               document.getElementById('hmiAdverseEventSkinPost').value=String(skin); document.getElementById('hmiAdverseEventFallPost').value=String(fall); document.getElementById('hmiAdverseEventTotalPost').value=String(total);document.getElementById('hmiAdverseEventYearPost').value=year;
-              btn.disabled=true;btn.innerHTML='<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';msg.textContent='Sedang menyimpan rekod ke Google Sheets ADVERSE EVENT tahun dipilih...';msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
+              btn.disabled=true;btn.innerHTML='<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';startSaveProgress(msg);msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
               if(adverseEventSaveResponseTimer)clearTimeout(adverseEventSaveResponseTimer);
               adverseEventSaveResponseTimer=setTimeout(()=>{btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';fail('Belum menerima pengesahan daripada Google Sheets. Semak tab wad sebelum cuba simpan semula.');},20000);
             }
@@ -1804,7 +1835,7 @@
                 document.getElementById('hmiLatihanOfficer').value = officer;
                 document.getElementById('hmiLatihanYear').value = year;
                 btn.disabled = true; btn.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
-                msg.textContent = 'Sedang menyimpan rekod ke Google Sheets...';
+                startSaveProgress(msg);
                 msg.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
                 if (latihanSaveResponseTimer) clearTimeout(latihanSaveResponseTimer);
@@ -1870,7 +1901,7 @@
                 document.getElementById('hmiOrientasiDiterima').value = String(orientasi);
                 document.getElementById('hmiOrientasiYear').value = year;
                 btn.disabled = true; btn.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
-                msg.textContent = 'Sedang menyimpan rekod ke Google Sheets...';
+                startSaveProgress(msg);
                 msg.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
                 if (orientasiSaveResponseTimer) clearTimeout(orientasiSaveResponseTimer);
@@ -1957,7 +1988,7 @@
 
                 button.disabled = true;
                 button.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
-                message.textContent = 'Sedang menyimpan rekod ke Google Sheets PRIVILEGING tahun dipilih...';
+                startSaveProgress(message);
                 message.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
 
