@@ -2611,7 +2611,8 @@ main {
   const DURATION = 60 * 60 * 1000;
   const WARNING_BEFORE = 5 * 60 * 1000;
   const EXPIRY_KEY = 'hmiAdminExpiresAt';
-  let warningShown = false;
+  const WARNING_SHOWN_KEY = 'hmiAdminExpiryWarningShown';
+  let warningShown = sessionStorage.getItem(WARNING_SHOWN_KEY) === '1';
   let expiryInterval = null;
 
   function notice(show, title, copy, expired) {
@@ -2667,6 +2668,7 @@ main {
     }
     if (remaining <= WARNING_BEFORE && !warningShown) {
       warningShown = true;
+      sessionStorage.setItem(WARNING_SHOWN_KEY, '1');
       notice(true, 'Sesi Admin hampir tamat',
         'Sesi Admin akan tamat dalam 5 minit. Sila simpan kerja yang sedang dibuat supaya tidak terganggu.', false);
     }
@@ -2674,6 +2676,7 @@ main {
 
   function startSession() {
     sessionStorage.setItem(EXPIRY_KEY, String(Date.now() + DURATION));
+    sessionStorage.removeItem(WARNING_SHOWN_KEY);
     warningShown = false;
     window.dismissHmiSessionNotice();
     if (expiryInterval) clearInterval(expiryInterval);
