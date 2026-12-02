@@ -1684,7 +1684,7 @@
                 document.getElementById('hmiKehadiran2027SpiritualPost').value = spiritual;
                 document.getElementById('hmiKehadiran2027YearPost').value = year;
                 btn.disabled = true; btn.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
-                msg.textContent = 'Sedang menyimpan rekod ke spreadsheet tahun dipilih...';
+                startSaveProgress(msg);
                 msg.className = 'rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm font-semibold text-blue-700';
                 form.submit();
                 if (kehadiran2027SaveResponseTimer) clearTimeout(kehadiran2027SaveResponseTimer);
@@ -2083,7 +2083,8 @@
                     saveButton.disabled = false;
                     saveButton.textContent = 'Simpan Data';
                     const saveMessage = document.getElementById('kemudahanEntryPreview');
-                    saveMessage.textContent = data.result.message || (data.result.success ? 'Rekod berjaya disimpan.' : 'Rekod gagal disimpan.');
+                    stopSaveProgress(saveMessage);
+                    saveMessage.textContent = getFriendlySaveMessage(data.result, 'Rekod berjaya disimpan.');
                     saveMessage.classList.remove('hidden');
                     saveMessage.classList.toggle('text-emerald-700', !!data.result.success);
                     saveMessage.classList.toggle('text-rose-700', !data.result.success);
@@ -2103,7 +2104,8 @@
                     const btn = document.getElementById('saveLatihanButton');
                     btn.disabled = false; btn.textContent = 'Simpan Rekod Latihan';
                     const msg = document.getElementById('latihanEntryMessage');
-                    msg.textContent = data.result.message || (data.result.success ? 'Rekod latihan berjaya disimpan.' : 'Rekod gagal disimpan.');
+                    stopSaveProgress(msg);
+                    msg.textContent = getFriendlySaveMessage(data.result, 'Rekod latihan berjaya disimpan.');
                     msg.className = 'rounded-xl border p-3 text-sm font-semibold ' + (data.result.success ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-rose-200 bg-rose-50 text-rose-700');
                     if (data.result.success) {
                         const ward = document.getElementById('latihanWard').value;
@@ -2118,7 +2120,8 @@
                     const btn = document.getElementById('saveOrientasiButton');
                     btn.disabled = false; btn.textContent = 'Simpan Rekod Orientasi';
                     const msg = document.getElementById('orientasiEntryMessage');
-                    msg.textContent = data.result.message || (data.result.success ? 'Rekod orientasi berjaya disimpan.' : 'Rekod gagal disimpan.');
+                    stopSaveProgress(msg);
+                    msg.textContent = getFriendlySaveMessage(data.result, 'Rekod orientasi berjaya disimpan.');
                     msg.className = 'rounded-xl border p-3 text-sm font-semibold ' + (data.result.success ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-rose-200 bg-rose-50 text-rose-700');
                     if (data.result.success) {
                         const ward = document.getElementById('orientasiWard').value;
@@ -2137,7 +2140,8 @@
                     button.disabled = false;
                     button.textContent = 'Simpan Rekod Privileging';
                     const message = document.getElementById('privilegingEntryMessage');
-                    message.textContent = data.result.message || (data.result.success ? 'Rekod Privileging berjaya disimpan.' : 'Rekod gagal disimpan.');
+                    stopSaveProgress(message);
+                    message.textContent = getFriendlySaveMessage(data.result, 'Rekod Privileging berjaya disimpan.');
                     message.className = 'rounded-xl border p-3 text-sm font-semibold ' +
                         (data.result.success ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-rose-200 bg-rose-50 text-rose-700');
                     if (data.result.success) {
@@ -2155,7 +2159,8 @@
                     const btn = document.getElementById('saveKehadiran2027Button');
                     const msg = document.getElementById('kehadiran2027EntryMessage');
                     btn.disabled = false; btn.textContent = 'Simpan Rekod Kehadiran';
-                    msg.textContent = data.result.message || (data.result.success ? 'Rekod kehadiran berjaya disimpan.' : 'Rekod gagal disimpan.');
+                    stopSaveProgress(msg);
+                    msg.textContent = getFriendlySaveMessage(data.result, 'Rekod kehadiran berjaya disimpan.');
                     msg.className = 'rounded-xl border p-3 text-sm font-semibold ' +
                         (data.result.success ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-rose-200 bg-rose-50 text-rose-700');
                     if (data.result.success) {
@@ -2168,7 +2173,8 @@
                 if (data.type === 'HMI_SAVE_ADVERSE_EVENT') {
                     if(adverseEventSaveResponseTimer){clearTimeout(adverseEventSaveResponseTimer);adverseEventSaveResponseTimer=null;}
                     const btn=document.getElementById('saveAdverseEventButton');btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';
-                    const msg=document.getElementById('adverseEventEntryMessage');msg.textContent=data.result.message||(data.result.success?'Rekod Adverse Event berjaya disimpan.':'Rekod gagal disimpan.');
+                    const msg=document.getElementById('adverseEventEntryMessage');stopSaveProgress(msg);
+                    msg.textContent=getFriendlySaveMessage(data.result, 'Rekod Adverse Event berjaya disimpan.');
                     msg.className='rounded-xl border p-3 text-sm font-semibold '+(data.result.success?'border-emerald-200 bg-emerald-50 text-emerald-700':'border-rose-200 bg-rose-50 text-rose-700');
                     if(data.result.success){const ward=document.getElementById('adverseEventWard').value;delete wardCategoryCache[ward+'::ADVERSE EVENT'];delete allWardChartCache['ADVERSE EVENT'];if(String(data.result.year)===selectedYear&&selectedWardId===ward&&selectedTab==='ADVERSE EVENT')loadSelectedData();}
                     return;
