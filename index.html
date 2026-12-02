@@ -2571,6 +2571,10 @@ main { background:transparent!important; }
             window.closeAdminLoginSuccess = closeAdminLoginSuccess;
 
             function openAdminLogin() {
+                // Tutup notis tamat sesi sebaik sahaja pengguna memilih log masuk semula.
+                if (typeof window.dismissHmiSessionNotice === 'function') {
+                    window.dismissHmiSessionNotice();
+                }
                 const modal = document.getElementById('adminLoginModal');
                 const loggedIn = !!sessionStorage.getItem('hmiAdminToken');
                 modal.classList.remove('hidden');
@@ -2749,6 +2753,9 @@ main { background:transparent!important; }
                 button.textContent = 'Log Masuk';
                 if (data.result.success && data.result.token) {
                     sessionStorage.setItem('hmiAdminToken', data.result.token);
+                    if (typeof window.dismissHmiSessionNotice === 'function') {
+                        window.dismissHmiSessionNotice();
+                    }
                     syncAdminUI();
                     closeAdminLogin();
                     setAdminLoginMessage('', '');
