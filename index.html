@@ -1844,6 +1844,7 @@
                 const modal = document.getElementById('orientasiEntryModal');
                 modal.classList.add('hidden'); modal.classList.remove('flex');
             }
+            let orientasiSaveResponseTimer = null;
             function submitOrientasiEntry(event) {
                 event.preventDefault();
                 const btn = document.getElementById('saveOrientasiButton');
@@ -1874,6 +1875,14 @@
                 msg.textContent = 'Sedang menyimpan rekod ke Google Sheets...';
                 msg.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
+                if (orientasiSaveResponseTimer) clearTimeout(orientasiSaveResponseTimer);
+                orientasiSaveResponseTimer = setTimeout(() => {
+                    btn.disabled = false;
+                    btn.textContent = 'Simpan Rekod Orientasi';
+                    msg.textContent = 'Tiada pengesahan diterima daripada Apps Script selepas 20 saat. Semak URL deployment Web App dan Execution log sebelum cuba simpan semula.';
+                    msg.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';
+                    orientasiSaveResponseTimer = null;
+                }, 20000);
             }
             window.openOrientasiModal = openOrientasiModal;
             window.closeOrientasiModal = closeOrientasiModal;
@@ -2076,6 +2085,7 @@
                     return;
                 }
                 if (data.type === 'HMI_SAVE_ORIENTASI') {
+                    if (orientasiSaveResponseTimer) { clearTimeout(orientasiSaveResponseTimer); orientasiSaveResponseTimer = null; }
                     const btn = document.getElementById('saveOrientasiButton');
                     btn.disabled = false; btn.textContent = 'Simpan Rekod Orientasi';
                     const msg = document.getElementById('orientasiEntryMessage');
