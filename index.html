@@ -627,9 +627,11 @@
                                 ? await callAPI({action:'listKehadiran2027'})
                                 : await callAPI({action:'list2027', category:name}));
                         if (!result || !result.success || !Array.isArray(result.wards)) throw new Error((result && result.message) || 'Senarai wad kategori ' + name + ' tidak dapat dibaca.');
-                        const wards = name === 'DATA KEHADIRAN KURSUS'
-                            ? result.wards.map(w => ({id:String(w),name:String(w)}))
-                            : result.wards.map(w => ({id:w.id || w.name,name:w.name || w.id}));
+                        const wards = result.wards.map(w => {
+                            const id = (w && typeof w === 'object') ? (w.id || w.name) : w;
+                            const name = (w && typeof w === 'object') ? (w.name || w.id) : w;
+                            return {id:String(id || ''),name:String(name || id || '')};
+                        }).filter(w => w.id && w.name);
                         totalWards = wards.length;
                         const wardFilter = document.getElementById('wardFilter');
                         wardFilter.innerHTML = '<option value="">Pilih Wad (' + totalWards + ' tersedia)</option>' +
@@ -1387,9 +1389,11 @@
                             result = await callAPI({action:'list' + selectedYear});
                             if (!result || !result.success || !Array.isArray(result.wards)) throw new Error((result && result.message) || 'Senarai wad tahun ' + selectedYear + ' tidak dapat dibaca.');
                         }
-                        wards = selectedTab === 'DATA KEHADIRAN KURSUS'
-                            ? result.wards.map(w => ({id:String(w),name:String(w)}))
-                            : result.wards.map(w => ({id:w.id || w.name,name:w.name || w.id}));
+                        wards = result.wards.map(w => {
+                            const id = (w && typeof w === 'object') ? (w.id || w.name) : w;
+                            const name = (w && typeof w === 'object') ? (w.name || w.id) : w;
+                            return {id:String(id || ''),name:String(name || id || '')};
+                        }).filter(w => w.id && w.name);
                     } else {
                         result = await callAPI({action:'list'});
                         if (!result || !result.success || !Array.isArray(result.wards)) throw new Error((result && result.message) || 'Senarai wad tidak dapat dibaca.');
