@@ -1584,7 +1584,8 @@
                 saveResponseTimer = setTimeout(() => {
                     button.disabled = false;
                     button.textContent = 'Simpan Data';
-                    msg.textContent = 'Belum menerima pengesahan daripada Google Sheets. Jangan hantar semula dahulu. Semak tab wad dan Execution log Apps Script.';
+                    stopSaveProgress(msg);
+                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
                     msg.classList.remove('hidden');
                     msg.classList.remove('text-emerald-700');
                     msg.classList.add('text-rose-700');
@@ -1690,7 +1691,8 @@
                 if (kehadiran2027SaveResponseTimer) clearTimeout(kehadiran2027SaveResponseTimer);
                 kehadiran2027SaveResponseTimer = setTimeout(() => {
                     btn.disabled = false; btn.textContent = 'Simpan Rekod Kehadiran';
-                    fail('Belum menerima pengesahan daripada Google Sheets. Semak tab wad dan Execution log sebelum cuba simpan semula.');
+                    stopSaveProgress(msg);
+                    fail('Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.');
                     kehadiran2027SaveResponseTimer = null;
                 }, 20000);
             }
@@ -1731,7 +1733,7 @@
               document.getElementById('hmiAdverseEventSkinPost').value=String(skin); document.getElementById('hmiAdverseEventFallPost').value=String(fall); document.getElementById('hmiAdverseEventTotalPost').value=String(total);document.getElementById('hmiAdverseEventYearPost').value=year;
               btn.disabled=true;btn.innerHTML='<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';startSaveProgress(msg);msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
               if(adverseEventSaveResponseTimer)clearTimeout(adverseEventSaveResponseTimer);
-              adverseEventSaveResponseTimer=setTimeout(()=>{btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';fail('Belum menerima pengesahan daripada Google Sheets. Semak tab wad sebelum cuba simpan semula.');},20000);
+              adverseEventSaveResponseTimer=setTimeout(()=>{btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';stopSaveProgress(msg);fail('Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.');},20000);
             }
             window.openAdverseEventModal=openAdverseEventModal; window.closeAdverseEventModal=closeAdverseEventModal; window.submitAdverseEventEntry=submitAdverseEventEntry;
 
@@ -1842,7 +1844,8 @@
                 latihanSaveResponseTimer = setTimeout(() => {
                     btn.disabled = false;
                     btn.textContent = 'Simpan Rekod Latihan';
-                    msg.textContent = 'Tiada pengesahan diterima daripada Apps Script selepas 20 saat. Semak deployment Web App dan Execution log sebelum cuba simpan semula.';
+                    stopSaveProgress(msg);
+                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
                     msg.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';
                     latihanSaveResponseTimer = null;
                 }, 20000);
@@ -1908,7 +1911,8 @@
                 orientasiSaveResponseTimer = setTimeout(() => {
                     btn.disabled = false;
                     btn.textContent = 'Simpan Rekod Orientasi';
-                    msg.textContent = 'Tiada pengesahan diterima daripada Apps Script selepas 20 saat. Semak URL deployment Web App dan Execution log sebelum cuba simpan semula.';
+                    stopSaveProgress(msg);
+                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
                     msg.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';
                     orientasiSaveResponseTimer = null;
                 }, 20000);
@@ -1996,7 +2000,8 @@
                 privilegingSaveResponseTimer = setTimeout(() => {
                     button.disabled = false;
                     button.textContent = 'Simpan Rekod Privileging';
-                    message.textContent = 'Belum menerima pengesahan daripada Google Sheets. Semak tab wad sebelum cuba simpan semula.';
+                    stopSaveProgress(message);
+                    message.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
                     message.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';
                 }, 20000);
             }
