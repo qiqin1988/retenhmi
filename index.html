@@ -226,6 +226,79 @@ main {
 }
 </style>
 
+
+<style id="hmi-no-purple-teal-theme">
+:root {
+  --premium-ink:#24343a;
+  --premium-muted:#71838a;
+  --premium-line:#e2e9e8;
+  --premium-paper:#f5f8f7;
+  --premium-card:#ffffff;
+  --premium-accent:#287d78;
+  --premium-accent-dark:#1f625f;
+  --premium-accent-soft:#e8f3f1;
+}
+html, body { background:#f5f8f7 !important; color:#24343a !important; }
+body > nav { background:rgba(255,255,255,.97)!important; border-color:#e2e9e8!important; }
+body > nav .text-teal-700 { color:#287d78!important; }
+.dashboard-layout { grid-template-columns:300px minmax(0,1fr)!important; }
+.category-sidebar { background:#fff!important; border-color:#e2e9e8!important; }
+.sidebar-brand-icon,.section-icon { background:#e8f3f1!important; color:#1f625f!important; }
+.category-btn { color:#526a6b!important; }
+.category-btn:hover { background:#edf6f4!important; color:#1f625f!important; }
+.category-btn.active {
+  background:#e5f1ef!important; color:#1f625f!important;
+  border-color:#cfe4e0!important; box-shadow:inset 3px 0 #287d78!important;
+}
+.sidebar-footnote { color:#287d78!important; border-color:#e2e9e8!important; }
+.hero-panel {
+  background:linear-gradient(115deg,#246d6b 0%,#318b83 58%,#69aaa0 100%)!important;
+  border-color:rgba(255,255,255,.3)!important;
+  box-shadow:0 14px 34px rgba(36,109,107,.14)!important;
+}
+.hero-panel .badge-soft { background:rgba(255,255,255,.15)!important; border-color:rgba(255,255,255,.25)!important; }
+.hero-panel .action-btn.light { color:#1f625f!important; }
+.glass-card { border-color:#e2e9e8!important; }
+.section-label { color:#809493!important; }
+.filter-control,.search-box { border-color:#dce7e5!important; }
+.filter-control:focus,.search-box:focus-within { border-color:#8bbab3!important; box-shadow:0 0 0 3px rgba(40,125,120,.11)!important; }
+#addRecordButton,
+#saveKemudahanButton,
+#saveOrientasiButton,
+#saveLatihanButton,
+#saveAdverseEventButton,
+#saveKehadiran2027Button {
+  background:#287d78!important; border-color:#287d78!important;
+}
+#addRecordButton:hover,
+#saveKemudahanButton:hover,
+#saveOrientasiButton:hover,
+#saveLatihanButton:hover,
+#saveAdverseEventButton:hover,
+#saveKehadiran2027Button:hover { background:#1f625f!important; }
+.table-container thead th { background:#f0f6f5!important; color:#536c6b!important; }
+.table-container tbody tr:hover { background:#f5faf9!important; }
+/* Tukar aksen ungu pada pemilihan kategori dan status mesej */
+button[class*="border-violet"],
+button[class*="bg-violet"] {
+  border-color:#d5e8e4!important; background:#edf6f4!important;
+}
+button[class*="text-violet"],
+p[class*="text-violet"] { color:#287d78!important; }
+button[class*="hover:bg-violet"]:hover { background:#e1efec!important; }
+.category-btn.active { background:#287d78!important; color:#fff!important; border-color:#287d78!important; box-shadow:none!important; }
+.category-btn.active i,.category-btn.active span { color:#fff!important; }
+#kemudahanEntryPreview { color:#287d78!important; }
+#latihanPercentagePreview { color:#1f625f!important; }
+#saveKemudahanButton[style],#saveOrientasiButton[style] { background:#287d78!important; }
+@media(max-width:1023px) { .dashboard-layout { grid-template-columns:1fr!important; } }
+@media(max-width:700px) {
+  main { padding-left:10px!important; padding-right:10px!important; }
+  .dashboard-content > section.grid { grid-template-columns:1fr!important; }
+}
+@media print { .hero-panel { background:#287d78!important; print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+</style>
+
 </head>
 <body class="text-slate-800 antialiased">
     <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
