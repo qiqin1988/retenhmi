@@ -1440,6 +1440,12 @@
             ];
 
             // Senarai wad khusus ORIENTASI 2027; mesti sepadan dengan tab dalam spreadsheet ORIENTASI.
+            // Senarai wad Kemudahan bagi 2028 dan seterusnya.
+            // Tab asal 2027 dikekalkan tanpa perubahan.
+            const HMI_2027_KEMUDAHAN_WARDS = HMI_2027_WARDS.map(nama =>
+                nama === 'BURN UNIT' ? 'BURN WAD' : nama
+            );
+
             const HMI_2027_ORIENTASI_WARDS = [
                 'BURN WAD', 'WAD A1', 'WAD A2(H)', 'WAD A2(N)', 'WAD A3RD (PLASTIC)',
                 'WAD A4TH', 'WAD C6', 'WAD C8', 'WAD C10', 'WAD C11 HDA',
@@ -1550,7 +1556,8 @@
                     msg.classList.remove('hidden');
                     return;
                 }
-                if (!HMI_2027_WARDS.includes(wardId)) {
+                const validKemudahanWards = year === '2027' ? HMI_2027_WARDS : HMI_2027_KEMUDAHAN_WARDS;
+                if (!validKemudahanWards.includes(wardId)) {
                     msg.textContent = 'Pilihan wad tidak sah. Sila tutup borang, muat semula halaman (Ctrl + F5), kemudian pilih nama wad sekali lagi.';
                     msg.classList.remove('hidden');
                     return;
@@ -1747,8 +1754,9 @@
                 const wardSelect = document.getElementById('wardFilter');
                 const entryWard = document.getElementById('entryWard');
                 if (Number(year) >= 2027) {
+                    const kemudahanWards = year === '2027' ? HMI_2027_WARDS : HMI_2027_KEMUDAHAN_WARDS;
                     entryWard.innerHTML = '<option value="">Pilih wad</option>' +
-                        HMI_2027_WARDS.map(nama => '<option value="' + escapeHTML(nama) + '">' + escapeHTML(nama) + '</option>').join('');
+                        kemudahanWards.map(nama => '<option value="' + escapeHTML(nama) + '">' + escapeHTML(nama) + '</option>').join('');
                     entryWard.value = '';
                 } else {
                     entryWard.innerHTML = wardSelect ? wardSelect.innerHTML : '<option value="">Pilih wad</option>';
