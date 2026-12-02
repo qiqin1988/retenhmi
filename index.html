@@ -1500,7 +1500,7 @@
                     return selected ? selected.value : '';
                 });
 
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027) {
+                if (!/^\d+$/.test(year) || Number(year) < 2027) {
                     msg.textContent = 'Tahun Kemudahan mestilah 2027 atau tahun selepasnya.';
                     msg.classList.remove('hidden');
                     return;
@@ -1634,7 +1634,7 @@
                 const year = String(document.getElementById('kehadiran2027Year').value || '');
                 const fail = text => { msg.textContent = text; msg.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700'; };
                 if (!token) return fail('Sesi Admin tiada atau tamat. Sila log masuk semula.');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return fail('Tahun mestilah 2027 atau tahun selepasnya.');
+                if (!/^\d+$/.test(year) || Number(year) < 2027) return fail('Tahun mestilah 2027 atau tahun selepasnya.');
                 if (!ward) return fail('Sila pilih wad.');
                 if (!name) return fail('Nama staf wajib diisi.');
                 if (!position) return fail('Jawatan wajib diisi.');
@@ -1687,9 +1687,8 @@
               const msg=document.getElementById('adverseEventEntryMessage');
               const fail=t=>{msg.textContent=t;msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';};
               if(!token)return fail('Sesi Admin tiada atau tamat. Sila log masuk semula.');
-              if(!/^\d{4}$/.test(year)||Number(year)<2027||Number(year)>9999)return fail('Tahun mestilah 2027 atau tahun selepasnya.');
-              if(Number(year)>2027)return fail('Simpanan tahun selepas 2027 akan diaktifkan selepas backend multi-tahun dikemas kini. Rekod belum dihantar.');
-              if(!ward||!HMI_2027_WARDS.includes(ward))return fail('Sila pilih wad yang sah.');
+              if(!/^\d+$/.test(year)||Number(year)<2027)return fail('Tahun mestilah 2027 atau tahun selepasnya.');
+                            if(!ward||!HMI_2027_WARDS.includes(ward))return fail('Sila pilih wad yang sah.');
               if(month<0||month>11)return fail('Sila pilih bulan.');
               if(![skin,fall,total].every(v=>Number.isInteger(v)&&v>=0))return fail('Semua jumlah mesti nombor bulat sifar atau lebih.');
               const form=document.getElementById('hmiAdverseEventPostForm'); form.action=window.HMI_API_URL;
@@ -1782,7 +1781,7 @@
                 const ppk = Number(document.getElementById('latihanPPK').value);
                 const officer = document.getElementById('latihanOfficer').value.trim();
                 const year = String(document.getElementById('latihanYear').value || '');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
+                if (!/^\d+$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
                 const showError = t => { msg.textContent=t; msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700'; };
                 if (!token) return showError('Sesi Admin tiada atau tamat. Sila log masuk semula.');
                 if (!ward) return showError('Sila pilih wad.');
@@ -1853,7 +1852,7 @@
                 const orientasi = Number(document.getElementById('orientasiDiterima').value);
                 const showError = t => { msg.textContent=t; msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700'; };
                 if (!token) return showError('Sesi Admin tiada atau tamat. Sila log masuk semula.');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
+                if (!/^\d+$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
                 if (!ward) return showError('Sila pilih wad.');
                 if (month < 0 || month > 11) return showError('Sila pilih bulan.');
                 if (!Number.isInteger(masuk) || masuk < 0 || !Number.isInteger(orientasi) || orientasi < 0) return showError('Masukkan jumlah pesakit dalam nombor bulat yang sah.');
@@ -1932,7 +1931,7 @@
                 };
 
                 if (!token) return showError('Sesi Admin tiada atau tamat. Sila log masuk semula.');
-                if (!/^\d{4}$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
+                if (!/^\d+$/.test(year) || Number(year) < 2027) return showError('Tahun mestilah 2027 atau tahun selepasnya.');
                 if (!ward || !HMI_2027_WARDS.includes(ward)) return showError('Sila pilih wad yang sah.');
                 if (month < 0 || month > 11) return showError('Sila pilih bulan.');
                 if (!officer) return showError('Sila isi nama Pegawai Bertanggungjawab.');
