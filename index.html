@@ -1528,13 +1528,11 @@
                 const selectedWardText = String(
                     entryWardSelect.options[entryWardSelect.selectedIndex]?.textContent || ''
                 ).trim();
-                const wardId = year === '2027'
-                    ? (HMI_2027_WARDS.includes(selectedWardValue)
-                        ? selectedWardValue
-                        : (HMI_2027_WARDS.includes(selectedWardText)
-                            ? selectedWardText
-                            : selectedWardValue))
-                    : selectedWardValue;
+                const wardId = HMI_2027_KEMUDAHAN_WARDS.includes(selectedWardValue)
+                    ? selectedWardValue
+                    : (HMI_2027_KEMUDAHAN_WARDS.includes(selectedWardText)
+                        ? selectedWardText
+                        : selectedWardValue);
                 const token = sessionStorage.getItem('hmiAdminToken');
                 const statuses = KEMUDAHAN_ITEMS.map((_,i) => {
                     const selected = document.querySelector('input[name="kemudahan_'+i+'"]:checked');
@@ -1556,7 +1554,7 @@
                     msg.classList.remove('hidden');
                     return;
                 }
-                const validKemudahanWards = year === '2027' ? HMI_2027_WARDS : HMI_2027_KEMUDAHAN_WARDS;
+                const validKemudahanWards = HMI_2027_KEMUDAHAN_WARDS;
                 if (!validKemudahanWards.includes(wardId)) {
                     msg.textContent = 'Pilihan wad tidak sah. Sila tutup borang, muat semula halaman (Ctrl + F5), kemudian pilih nama wad sekali lagi.';
                     msg.classList.remove('hidden');
@@ -1754,7 +1752,7 @@
                 const wardSelect = document.getElementById('wardFilter');
                 const entryWard = document.getElementById('entryWard');
                 if (Number(year) >= 2027) {
-                    const kemudahanWards = year === '2027' ? HMI_2027_WARDS : HMI_2027_KEMUDAHAN_WARDS;
+                    const kemudahanWards = HMI_2027_KEMUDAHAN_WARDS;
                     entryWard.innerHTML = '<option value="">Pilih wad</option>' +
                         kemudahanWards.map(nama => '<option value="' + escapeHTML(nama) + '">' + escapeHTML(nama) + '</option>').join('');
                     entryWard.value = '';
