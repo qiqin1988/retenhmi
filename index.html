@@ -1699,9 +1699,24 @@ main { background:transparent!important; }
             }
 
             function drawChart(id, config) {
-                if (chartInstances[id]) chartInstances[id].destroy();
+                if (chartInstances[id]) {
+                    chartInstances[id].destroy();
+                    chartInstances[id] = null;
+                }
                 const canvas = document.getElementById(id);
-                if (canvas) chartInstances[id] = new Chart(canvas.getContext('2d'), config);
+                if (!canvas) return;
+
+                // Paparkan carta terus tanpa animasi yang melambatkan paparan.
+                config.options = config.options || {};
+                config.options.animation = false;
+                config.options.transitions = {
+                    active: { animation: { duration: 0 } },
+                    resize: { animation: { duration: 0 } },
+                    show: { animation: { duration: 0 } },
+                    hide: { animation: { duration: 0 } }
+                };
+
+                chartInstances[id] = new Chart(canvas.getContext('2d'), config);
             }
 
             function renderCharts(model) {
