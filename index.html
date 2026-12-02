@@ -1590,7 +1590,7 @@
                     button.disabled = false;
                     button.textContent = 'Simpan Data';
                     stopSaveProgress(msg);
-                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
+                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila tunggu sebentar.';
                     msg.classList.remove('hidden');
                     msg.classList.remove('text-emerald-700');
                     msg.classList.add('text-rose-700');
@@ -1697,7 +1697,7 @@
                 kehadiran2027SaveResponseTimer = setTimeout(() => {
                     btn.disabled = false; btn.textContent = 'Simpan Rekod Kehadiran';
                     stopSaveProgress(msg);
-                    fail('Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.');
+                    fail('Simpanan mengambil masa lebih lama daripada biasa. Sila tunggu sebentar.');
                     kehadiran2027SaveResponseTimer = null;
                 }, 20000);
             }
@@ -1738,7 +1738,7 @@
               document.getElementById('hmiAdverseEventSkinPost').value=String(skin); document.getElementById('hmiAdverseEventFallPost').value=String(fall); document.getElementById('hmiAdverseEventTotalPost').value=String(total);document.getElementById('hmiAdverseEventYearPost').value=year;
               btn.disabled=true;btn.innerHTML='<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';startSaveProgress(msg);msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
               if(adverseEventSaveResponseTimer)clearTimeout(adverseEventSaveResponseTimer);
-              adverseEventSaveResponseTimer=setTimeout(()=>{btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';stopSaveProgress(msg);fail('Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.');},20000);
+              adverseEventSaveResponseTimer=setTimeout(()=>{btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';stopSaveProgress(msg);fail('Simpanan mengambil masa lebih lama daripada biasa. Sila tunggu sebentar.');},20000);
             }
             window.openAdverseEventModal=openAdverseEventModal; window.closeAdverseEventModal=closeAdverseEventModal; window.submitAdverseEventEntry=submitAdverseEventEntry;
 
@@ -1851,7 +1851,7 @@
                     btn.disabled = false;
                     btn.textContent = 'Simpan Rekod Latihan';
                     stopSaveProgress(msg);
-                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
+                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila tunggu sebentar.';
                     msg.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';
                     latihanSaveResponseTimer = null;
                 }, 20000);
@@ -1918,7 +1918,7 @@
                     btn.disabled = false;
                     btn.textContent = 'Simpan Rekod Orientasi';
                     stopSaveProgress(msg);
-                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
+                    msg.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila tunggu sebentar.';
                     msg.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';
                     orientasiSaveResponseTimer = null;
                 }, 20000);
@@ -2007,7 +2007,7 @@
                     button.disabled = false;
                     button.textContent = 'Simpan Rekod Privileging';
                     stopSaveProgress(message);
-                    message.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila semak status rekod sebelum mencuba semula.';
+                    message.textContent = 'Simpanan mengambil masa lebih lama daripada biasa. Sila tunggu sebentar.';
                     message.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';
                 }, 20000);
             }
