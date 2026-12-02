@@ -545,6 +545,52 @@ main { background:transparent!important; }
 }
 </style>
 
+
+<style id="hmi-session-notice-larger">
+/* Notis tamat sesi lebih besar dan mudah dibaca */
+#hmiSessionNotice {
+  width:min(560px,calc(100vw - 36px))!important;
+  padding:26px 28px!important;
+  gap:16px!important;
+  border-radius:22px!important;
+  box-shadow:0 28px 80px rgba(15,23,42,.27)!important;
+}
+#hmiSessionNotice .hmi-session-icon {
+  flex-basis:48px!important;
+  height:48px!important;
+  border-radius:15px!important;
+}
+#hmiSessionNotice .hmi-session-icon i { font-size:25px!important; }
+#hmiSessionNotice .hmi-session-title {
+  font-size:18px!important;
+  line-height:1.35!important;
+}
+#hmiSessionNotice .hmi-session-copy {
+  margin-top:7px!important;
+  font-size:15px!important;
+  line-height:1.65!important;
+}
+#hmiSessionNotice .hmi-session-actions { margin-top:16px!important; gap:10px!important; }
+#hmiSessionNotice button {
+  padding:11px 17px!important;
+  border-radius:12px!important;
+  font-size:14px!important;
+}
+#hmiSessionNotice .hmi-session-close { font-size:17px!important; }
+@media(max-width:480px) {
+  #hmiSessionNotice {
+    width:calc(100vw - 28px)!important;
+    padding:21px 19px!important;
+    gap:12px!important;
+  }
+  #hmiSessionNotice .hmi-session-icon {
+    flex-basis:40px!important;height:40px!important;
+  }
+  #hmiSessionNotice .hmi-session-title { font-size:16px!important; }
+  #hmiSessionNotice .hmi-session-copy { font-size:14px!important; }
+}
+</style>
+
 </head>
 <body class="text-slate-800 antialiased">
     <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
