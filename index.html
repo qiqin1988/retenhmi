@@ -2499,5 +2499,154 @@ main {
 }
 </style>
 
+
+<style id="hmi-admin-session-ui">
+#hmiSessionNotice {
+  position:fixed; right:22px; bottom:22px; z-index:180;
+  width:min(390px,calc(100vw - 28px));
+  padding:16px 18px; border:1px solid #f4d28b; border-radius:18px;
+  background:rgba(255,251,235,.97); color:#78350f;
+  box-shadow:0 18px 50px rgba(15,23,42,.16);
+  display:none; align-items:flex-start; gap:12px;
+  font:inherit; backdrop-filter:blur(16px);
+}
+#hmiSessionNotice.show { display:flex; animation:hmiNoticeIn .22s ease-out; }
+#hmiSessionNotice .hmi-session-icon {
+  flex:0 0 36px; height:36px; border-radius:12px;
+  display:grid; place-items:center; background:#fef3c7; color:#b45309;
+}
+#hmiSessionNotice .hmi-session-title { font-size:14px; font-weight:800; color:#78350f; }
+#hmiSessionNotice .hmi-session-copy { margin-top:3px; font-size:12px; line-height:1.55; color:#92400e; }
+#hmiSessionNotice .hmi-session-actions { display:flex; gap:8px; margin-top:11px; }
+#hmiSessionNotice button {
+  border-radius:10px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer;
+}
+#hmiSessionNotice .hmi-session-dismiss { background:#fff; border:1px solid #f3d7a1; color:#92400e; }
+#hmiSessionNotice .hmi-session-login { background:#0f766e; color:#fff; }
+#hmiSessionNotice .hmi-session-close {
+  margin-left:auto; padding:2px 4px; background:transparent; color:#92400e;
+}
+@keyframes hmiNoticeIn { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:translateY(0)} }
+@media(max-width:640px){#hmiSessionNotice{right:12px;bottom:12px;width:calc(100vw - 24px)}}
+</style>
+<div id="hmiSessionNotice" role="status" aria-live="polite">
+  <div class="hmi-session-icon"><i class="ph ph-clock-countdown text-xl"></i></div>
+  <div style="min-width:0;flex:1">
+    <div class="hmi-session-title" id="hmiSessionTitle">Sesi Admin hampir tamat</div>
+    <p class="hmi-session-copy" id="hmiSessionCopy">Sesi Admin akan tamat tidak lama lagi. Sila simpan kerja yang sedang dibuat.</p>
+    <div class="hmi-session-actions" id="hmiSessionActions">
+      <button type="button" class="hmi-session-dismiss" onclick="dismissHmiSessionNotice()">Faham</button>
+    </div>
+  </div>
+  <button type="button" class="hmi-session-close" onclick="dismissHmiSessionNotice()" aria-label="Tutup"><i class="ph ph-x"></i></button>
+</div>
+<script id="hmi-admin-session-manager">
+(function () {
+  const DURATION = 30 * 60 * 1000;
+  const WARNING_BEFORE = 5 * 60 * 1000;
+  const EXPIRY_KEY = 'hmiAdminExpiresAt';
+  let warningShown = false;
+  let expiryInterval = null;
+
+  function notice(show, title, copy, expired) {
+    const el = document.getElementById('hmiSessionNotice');
+    if (!el) return;
+    document.getElementById('hmiSessionTitle').textContent = title || '';
+    document.getElementById('hmiSessionCopy').textContent = copy || '';
+    const actions = document.getElementById('hmiSessionActions');
+    actions.innerHTML = expired
+      ? '<button type="button" class="hmi-session-login" onclick="openAdminLogin()">Log Masuk Semula</button>'
+      : '<button type="button" class="hmi-session-dismiss" onclick="dismissHmiSessionNotice()">Faham</button>';
+    el.classList.toggle('show', !!show);
+    el.setAttribute('role', expired ? 'alert' : 'status');
+  }
+
+  window.dismissHmiSessionNotice = function () {
+    const el = document.getElementById('hmiSessionNotice');
+    if (el) el.classList.remove('show');
+  };
+
+  function expireSession() {
+    sessionStorage.removeItem('hmiAdminToken');
+    sessionStorage.removeItem(EXPIRY_KEY);
+    if (expiryInterval) clearInterval(expiryInterval);
+    expiryInterval = null;
+    const addButton = document.getElementById('addRecordButton');
+    const loginIcon = document.getElementById('adminLoginIcon');
+    if (addButton) addButton.classList.add('hidden');
+    if (loginIcon) loginIcon.className = 'ph ph-user text-xl';
+    notice(true, 'Sesi Admin telah tamat',
+      'Tempoh 30 minit telah berakhir. Sila log masuk semula untuk meneruskan kemasukan atau kemas kini rekod.', true);
+  }
+
+  function checkExpiry() {
+    const token = sessionStorage.getItem('hmiAdminToken');
+    const expiresAt = Number(sessionStorage.getItem(EXPIRY_KEY) || 0);
+    if (!token) {
+      if (expiryInterval) clearInterval(expiryInterval);
+      expiryInterval = null;
+      return;
+    }
+    if (!expiresAt) {
+      // Token lama yang wujud sebelum pengurus sesi ini dipasang tidak boleh
+      // ditentukan umur sebenarnya di pelayar; minta login semula dengan selamat.
+      sessionStorage.removeItem('hmiAdminToken');
+      expireSession();
+      return;
+    }
+    const remaining = expiresAt - Date.now();
+    if (remaining <= 0) {
+      expireSession();
+      return;
+    }
+    if (remaining <= WARNING_BEFORE && !warningShown) {
+      warningShown = true;
+      notice(true, 'Sesi Admin hampir tamat',
+        'Sesi Admin akan tamat dalam 5 minit. Sila simpan kerja yang sedang dibuat supaya tidak terganggu.', false);
+    }
+  }
+
+  function startSession() {
+    sessionStorage.setItem(EXPIRY_KEY, String(Date.now() + DURATION));
+    warningShown = false;
+    window.dismissHmiSessionNotice();
+    if (expiryInterval) clearInterval(expiryInterval);
+    expiryInterval = setInterval(checkExpiry, 1000);
+  }
+
+  window.addEventListener('message', function (event) {
+    const data = event.data;
+    if (!data || data.type !== 'HMI_ADMIN_LOGIN' || !data.result) return;
+    if (data.result.success && data.result.token) {
+      startSession();
+      // Tutup modal login sebaik sahaja pengesahan berjaya.
+      if (typeof window.closeAdminLogin === 'function') window.closeAdminLogin();
+    }
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'hmiAdminToken' && !event.newValue) {
+      sessionStorage.removeItem(EXPIRY_KEY);
+      window.dismissHmiSessionNotice();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (sessionStorage.getItem('hmiAdminToken')) {
+      if (!sessionStorage.getItem(EXPIRY_KEY)) {
+        // Untuk sesi yang telah wujud sebelum perubahan ini, mulakan semula
+        // tempoh 30 minit supaya amaran dan tamat sesi boleh diurus konsisten.
+        startSession();
+      } else {
+        checkExpiry();
+        if (sessionStorage.getItem('hmiAdminToken')) {
+          expiryInterval = setInterval(checkExpiry, 1000);
+        }
+      }
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
