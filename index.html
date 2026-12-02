@@ -413,6 +413,46 @@ body { background:#f7f9f8!important; }
 }
 </style>
 
+
+<style id="hmi-sidebar-bold-brighter-cards">
+/* Kad kategori lebih tegas dan warna lebih terang */
+.category-nav { gap:11px!important; }
+.category-nav > .category-btn {
+  min-height:64px!important;
+  padding:18px 18px!important;
+  border-width:2px!important;
+  border-style:solid!important;
+  font-size:.96rem!important;
+  font-weight:800!important;
+  box-shadow:0 4px 0 rgba(44,75,70,.07),0 7px 16px rgba(44,75,70,.07)!important;
+}
+.category-nav > .category-btn:nth-child(1) { background:#d7f2e8!important;border-color:#8fcfba!important; }
+.category-nav > .category-btn:nth-child(2) { background:#dceeff!important;border-color:#94c2e5!important; }
+.category-nav > .category-btn:nth-child(3) { background:#e2f3d9!important;border-color:#a8d18f!important; }
+.category-nav > .category-btn:nth-child(4) { background:#fff0cc!important;border-color:#e8c477!important; }
+.category-nav > .category-btn:nth-child(5) { background:#ffe1df!important;border-color:#e9aaa8!important; }
+.category-nav > .category-btn:nth-child(6) { background:#e2e9ff!important;border-color:#aab9e9!important; }
+.category-nav > .category-btn:nth-child(1) i { color:#16866e!important; }
+.category-nav > .category-btn:nth-child(2) i { color:#287db7!important; }
+.category-nav > .category-btn:nth-child(3) i { color:#558b37!important; }
+.category-nav > .category-btn:nth-child(4) i { color:#a97817!important; }
+.category-nav > .category-btn:nth-child(5) i { color:#c34f5b!important; }
+.category-nav > .category-btn:nth-child(6) i { color:#526db5!important; }
+.category-nav > .category-btn.active,
+.category-nav > .category-btn.active:hover {
+  background:linear-gradient(105deg,#bcebdc 0%,#cce7fb 100%)!important;
+  color:#174f49!important;
+  border:2px solid #5eb99f!important;
+  box-shadow:inset 5px 0 #16866e,0 6px 16px rgba(28,123,101,.16)!important;
+}
+.category-nav > .category-btn.active i,
+.category-nav > .category-btn.active span { color:#176b5d!important; }
+@media(max-width:480px) {
+  .category-nav { gap:10px!important; }
+  .category-nav > .category-btn { min-height:66px!important;padding:18px!important;font-size:.98rem!important; }
+}
+</style>
+
 </head>
 <body class="text-slate-800 antialiased">
     <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/70 shadow-sm">
