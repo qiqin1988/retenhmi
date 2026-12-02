@@ -2198,7 +2198,7 @@
                 if (data.result.success && data.result.token) {
                     sessionStorage.setItem('hmiAdminToken', data.result.token);
                     syncAdminUI();
-                    setAdminLoginMessage('Log masuk berjaya. Sesi Admin aktif selama 30 minit.', 'success');
+                    setAdminLoginMessage('Log masuk berjaya. Sesi Admin aktif selama 1 jam.', 'success');
                 } else {
                     setAdminLoginMessage(data.result.message || 'Log masuk gagal.', 'error');
                 }
@@ -2608,7 +2608,7 @@ main {
 </div>
 <script id="hmi-admin-session-manager">
 (function () {
-  const DURATION = 30 * 60 * 1000;
+  const DURATION = 60 * 60 * 1000;
   const WARNING_BEFORE = 5 * 60 * 1000;
   const EXPIRY_KEY = 'hmiAdminExpiresAt';
   let warningShown = false;
@@ -2642,7 +2642,7 @@ main {
     if (addButton) addButton.classList.add('hidden');
     if (loginIcon) loginIcon.className = 'ph ph-user text-xl';
     notice(true, 'Sesi Admin telah tamat',
-      'Tempoh 30 minit telah berakhir. Sila log masuk semula untuk meneruskan kemasukan atau kemas kini rekod.', true);
+      'Tempoh 1 jam telah berakhir. Sila log masuk semula untuk meneruskan kemasukan atau kemas kini rekod.', true);
   }
 
   function checkExpiry() {
@@ -2701,7 +2701,7 @@ main {
     if (sessionStorage.getItem('hmiAdminToken')) {
       if (!sessionStorage.getItem(EXPIRY_KEY)) {
         // Untuk sesi yang telah wujud sebelum perubahan ini, mulakan semula
-        // tempoh 30 minit supaya amaran dan tamat sesi boleh diurus konsisten.
+        // tempoh 1 jam supaya amaran dan tamat sesi boleh diurus konsisten.
         startSession();
       } else {
         checkExpiry();
