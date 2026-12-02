@@ -1541,7 +1541,7 @@
                 document.getElementById('hmiSavePreparedBy').value = document.getElementById('entryPreparedBy').value.trim();
 
                 button.disabled = true;
-                button.textContent = 'Menyimpan Data...';
+                button.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan Data...';
                 msg.textContent = 'Sedang menyimpan rekod ke spreadsheet Kemudahan ' + year + '...';
                 msg.classList.remove('hidden');
                 document.getElementById('hmiSavePostForm').submit();
@@ -1648,7 +1648,7 @@
                 document.getElementById('hmiKehadiran2027TOTPost').value = tot;
                 document.getElementById('hmiKehadiran2027SpiritualPost').value = spiritual;
                 document.getElementById('hmiKehadiran2027YearPost').value = year;
-                btn.disabled = true; btn.textContent = 'Menyimpan...';
+                btn.disabled = true; btn.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
                 msg.textContent = 'Sedang menyimpan rekod ke spreadsheet tahun dipilih...';
                 msg.className = 'rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm font-semibold text-blue-700';
                 form.submit();
@@ -1694,7 +1694,7 @@
               const form=document.getElementById('hmiAdverseEventPostForm'); form.action=window.HMI_API_URL;
               document.getElementById('hmiAdverseEventToken').value=token; document.getElementById('hmiAdverseEventWardPost').value=ward; document.getElementById('hmiAdverseEventMonthPost').value=String(month);
               document.getElementById('hmiAdverseEventSkinPost').value=String(skin); document.getElementById('hmiAdverseEventFallPost').value=String(fall); document.getElementById('hmiAdverseEventTotalPost').value=String(total);document.getElementById('hmiAdverseEventYearPost').value=year;
-              btn.disabled=true;btn.textContent='Menyimpan...';msg.textContent='Sedang menyimpan rekod ke Google Sheets ADVERSE EVENT tahun dipilih...';msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
+              btn.disabled=true;btn.innerHTML='<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';msg.textContent='Sedang menyimpan rekod ke Google Sheets ADVERSE EVENT tahun dipilih...';msg.className='rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700';form.submit();
               if(adverseEventSaveResponseTimer)clearTimeout(adverseEventSaveResponseTimer);
               adverseEventSaveResponseTimer=setTimeout(()=>{btn.disabled=false;btn.textContent='Simpan Rekod Adverse Event';fail('Belum menerima pengesahan daripada Google Sheets. Semak tab wad sebelum cuba simpan semula.');},20000);
             }
@@ -1799,7 +1799,7 @@
                 document.getElementById('hmiLatihanPPK').value = String(ppk);
                 document.getElementById('hmiLatihanOfficer').value = officer;
                 document.getElementById('hmiLatihanYear').value = year;
-                btn.disabled = true; btn.textContent = 'Menyimpan...';
+                btn.disabled = true; btn.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
                 msg.textContent = 'Sedang menyimpan rekod ke Google Sheets...';
                 msg.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
@@ -1865,7 +1865,7 @@
                 document.getElementById('hmiOrientasiMasuk').value = String(masuk);
                 document.getElementById('hmiOrientasiDiterima').value = String(orientasi);
                 document.getElementById('hmiOrientasiYear').value = year;
-                btn.disabled = true; btn.textContent = 'Menyimpan...';
+                btn.disabled = true; btn.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
                 msg.textContent = 'Sedang menyimpan rekod ke Google Sheets...';
                 msg.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
@@ -1952,7 +1952,7 @@
                 document.getElementById('hmiPrivilegingYear').value = year;
 
                 button.disabled = true;
-                button.textContent = 'Menyimpan...';
+                button.innerHTML = '<i class="ph ph-spinner-gap animate-spin inline-block mr-2"></i>Menyimpan...';
                 message.textContent = 'Sedang menyimpan rekod ke Google Sheets PRIVILEGING tahun dipilih...';
                 message.className = 'rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm font-semibold text-violet-700';
                 form.submit();
